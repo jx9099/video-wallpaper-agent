@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' file:;">
+  <title>视频壁纸生成器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>视频壁纸生成器</h1>
+    <p class="subtitle">把视频丢进来，一键生成桌面动态壁纸</p>
+
+    <!-- 第一步：选择视频 -->
+    <section class="card">
+      <h2>1. 选择视频</h2>
+      <div class="row">
+        <button id="btn-select" class="primary">选择视频文件</button>
+        <span id="file-name" class="muted">未选择</span>
+        <span id="file-duration" class="muted"></span>
+      </div>
+    </section>
+
+    <!-- 第二步：设置参数 -->
+    <section class="card">
+      <h2>2. 壁纸参数</h2>
+      <div class="grid">
+        <label>开始时间（秒）
+          <input type="number" id="input-start" value="0" min="0" step="1">
+        </label>
+        <label>片段时长（秒）
+          <input type="number" id="input-duration" value="10" min="1" max="60" step="1">
+        </label>
+        <label>分辨率
+          <select id="select-resolution">
+            <option value="original">原始分辨率</option>
+            <option value="1920:1080">1920×1080（横屏）</option>
+            <option value="2560:1440">2560×1440（2K 横屏）</option>
+            <option value="1080:1920">1080×1920（竖屏）</option>
+            <option value="3440:1440">3440×1440（带鱼屏）</option>
+          </select>
+        </label>
+        <label>输出格式
+          <select id="select-format">
+            <option value="webm">WebM（推荐，体积小）</option>
+            <option value="mp4">MP4（兼容性好）</option>
+            <option value="gif">GIF（动图）</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- 第三步：生成 -->
+    <section class="card">
+      <h2>3. 生成壁纸</h2>
+      <div class="row">
+        <button id="btn-generate" class="primary">生成壁纸</button>
+        <button id="btn-cancel" class="danger" disabled>取消</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div id="status" class="muted">等待开始</div>
+      <div id="error" class="error hidden"></div>
+    </section>
+
+    <!-- 结果 -->
+    <section class="card hidden" id="result-card">
+      <h2>壁纸已生成</h2>
+      <video id="preview" controls loop muted></video>
+      <div class="row">
+        <button id="btn-open-folder" class="primary">打开输出文件夹</button>
+        <button id="btn-set-wallpaper" class="primary hidden">一键设为壁纸</button>
+        <button id="btn-again" class="secondary">再生成一张</button>
+      </div>
+      <div id="wallpaper-status" class="muted"></div>
+      <p class="hint">提示：生成的壁纸文件在视频同目录的 wallpaper-output 文件夹中。<br>
+      点击"一键设为壁纸"需要电脑已安装免费的 <b>Lively Wallpaper</b>（微软商店搜索即可）。</p>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
